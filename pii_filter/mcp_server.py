@@ -16,7 +16,7 @@ server = MCPServer(
     name="pii-filter",
     instructions=(
         "Local PII redaction (GLiNER2 + Slovak/Czech regexes) with mandatory human review. "
-        "Use redact_file for any log file or official document instead of reading it directly; "
+        "Use redact_file for log files and text/CSV exports instead of reading them directly; "
         "use redact_text when the user asks to anonymise text. Calls block until the user "
         "approves in the browser (auto-approved when nothing is detected). Placeholders such "
         "as [PERSON_1] are consistent within one result. Never try to recover redacted values."
@@ -49,8 +49,7 @@ async def redact_text(text: str, context: str = "") -> str:
 @server.tool()
 async def redact_file(path: str) -> str:
     """Read a local file (log, .gz log, JSON, text document), redact PII/secrets and return the
-    content after the user approves it in the review UI. Use this instead of Read for logs and
-    official documents."""
+    content after the user approves it in the review UI. Use this instead of Read for logs."""
     try:
         text = await asyncio.to_thread(_read, path)
     except Exception as e:

@@ -46,7 +46,7 @@ Then add the following to `~/.claude/settings.json`, replacing `<repo>` with the
 }
 ```
 
-Optionally, add a short section to `~/.claude/CLAUDE.md` telling Claude to read logs and official documents with `mcp__pii-filter__redact_file`.
+Optionally, add a short section to `~/.claude/CLAUDE.md` telling Claude to read logs and text/CSV exports with `mcp__pii-filter__redact_file`.
 
 ## Operate
 
